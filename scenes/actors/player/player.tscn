@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/player_controller.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://art/prototype/hero/directional_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/characters/directional_billboard.gd" id="3_billboard"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.34
+height = 1.68
+
+[sub_resource type="SphereMesh" id="SphereMesh_shadow"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Material_shadow"]
+albedo_color = Color(0.12, 0.09, 0.06, 0.28)
+transparency = 1
+shading_mode = 0
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.84, 0)
+shape = SubResource("CapsuleShape_player")
+
+[node name="GroundShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.018, 0)
+scale = Vector3(0.42, 0.008, 0.28)
+mesh = SubResource("SphereMesh_shadow")
+material_override = SubResource("Material_shadow")
+cast_shadow = 0
+
+[node name="DirectionalBillboard" type="AnimatedSprite3D" parent="."]
+position = Vector3(0, 0.88, 0)
+sprite_frames = ExtResource("2_frames")
+script = ExtResource("3_billboard")

@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prototype/hero/front.png" id="1_front"]
+[ext_resource type="Texture2D" path="res://art/prototype/hero/back.png" id="2_back"]
+[ext_resource type="Texture2D" path="res://art/prototype/hero/profile_right.png" id="3_profile_right"]
+[ext_resource type="Texture2D" path="res://art/prototype/hero/profile_left.png" id="4_profile_left"]
+
+[resource]
+animations = [
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_front")}],
+"loop": true,
+"name": &"idle_north",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_front")}],
+"loop": true,
+"name": &"idle_northeast",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("3_profile_right")}],
+"loop": true,
+"name": &"idle_east",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("3_profile_right")}],
+"loop": true,
+"name": &"idle_southeast",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("2_back")}],
+"loop": true,
+"name": &"idle_south",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("2_back")}],
+"loop": true,
+"name": &"idle_southwest",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("4_profile_left")}],
+"loop": true,
+"name": &"idle_west",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("4_profile_left")}],
+"loop": true,
+"name": &"idle_northwest",
+"speed": 1.0
+}
+]

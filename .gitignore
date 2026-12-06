@@ -1,3 +1,6 @@
+# Local compiled tools (large, machine-specific binaries)
+.local-tools/
+
 # Godot 4.2+ specific ignores
 ~*.dll
 
