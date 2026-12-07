@@ -105,7 +105,7 @@ func _build_floor() -> void:
 	var floor := MeshInstance3D.new()
 	floor.name = "EarthGround"
 	floor.mesh = floor_mesh
-	floor.position.y = -0.51
+	floor.position.y = 0.0 # align rendered ground with the top of TownGround collision
 	floor.material_override = _mat(Color("#78634a"))
 	add_child(floor)
 	_box(self, "SouthRoad", Vector3(0, -0.03, 25), Vector3(7, 0.06, 24), EARTH)
