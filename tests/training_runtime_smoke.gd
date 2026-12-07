@@ -51,5 +51,13 @@ func _run() -> void:
 		push_error("Spear combo or left-click mapping is missing")
 		quit(1)
 		return
-	print("PASS training runtime: moved %.2f m, grounded, perspective camera, mouse orbit and attack action respond" % moved)
+	var safe_position := player.global_position
+	player.global_position.y = -10.0
+	await physics_frame
+	await physics_frame
+	if player.global_position.y < -1.0 or player.global_position.distance_to(safe_position) > 0.5:
+		push_error("Fell-out-of-world recovery did not return to the safe point")
+		quit(1)
+		return
+	print("PASS training runtime: %.2f m movement, grounded, perspective/mouse controls, attack mapping and fall recovery" % moved)
 	quit()

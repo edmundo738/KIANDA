@@ -29,6 +29,8 @@ var _entered_valley := false
 var _fire_clock := 0.0
 var _fire_light: OmniLight3D
 var _region_label: String = "MBANZA NGOLA"
+var _last_safe_position := Vector3.ZERO
+var _respawn_lock := 0.0
 
 
 func _ready() -> void:
@@ -47,6 +49,26 @@ func _ready() -> void:
 	_build_hud()
 	_connect_gameplay()
 	hud.notify("Bem-vindo ao campo de treino. Fala com Soba Muanza.", 4.0)
+
+
+func _physics_process(delta: float) -> void:
+	_respawn_lock = maxf(0.0, _respawn_lock - delta)
+	if not is_instance_valid(player):
+		return
+	var out_of_bounds := player.global_position.y < -4.0 or absf(player.global_position.x) > 38.0 or absf(player.global_position.z) > 38.0
+	if out_of_bounds and _respawn_lock <= 0.0:
+		_respawn_player()
+	elif player.is_on_floor() and player.global_position.y > -1.0:
+		_last_safe_position = player.global_position
+
+
+func _respawn_player() -> void:
+	player.global_position = _last_safe_position
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	_respawn_lock = 0.75
+	if is_instance_valid(hud):
+		hud.notify("Caíste fora do caminho. Regressaste ao último ponto seguro.", 3.0)
 
 
 func _process(delta: float) -> void:
@@ -584,6 +606,7 @@ func _build_player_and_camera() -> void:
 	player = PLAYER_SCENE.instantiate() as CharacterBody3D
 	player.name = "Player"
 	player.position = Vector3(0.0, _terrain_height(0.0, 3.3) + 0.02, 3.3)
+	_last_safe_position = player.position
 	add_child(player)
 
 	camera = CAMERA_SCRIPT.new() as KiandaTrainingCamera
