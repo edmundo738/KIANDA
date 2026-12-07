@@ -26,7 +26,8 @@ $TestScripts = @(
     "res://tests/direction8_test.gd",
     "res://tests/player_scene_test.gd",
     "res://tests/gameplay_smoke_test.gd",
-    "res://tests/training_runtime_smoke.gd"
+    "res://tests/training_runtime_smoke.gd",
+    "res://tests/central_square_smoke_test.gd"
 )
 foreach ($TestScript in $TestScripts) {
     & $GodotExe --headless --path $ProjectRoot --script $TestScript
