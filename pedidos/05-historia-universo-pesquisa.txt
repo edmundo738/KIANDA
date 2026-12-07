@@ -1,0 +1,51 @@
+Desenvolva a narrativa de KIANDA como fantasia histórica autoral inspirada em Angola, na história do Ndongo e de Matamba, nos contos angolanos e em tradições orais de diferentes regiões africanas. O universo deve ter personalidade própria. Não é necessário explicar ao jogador que se trata de um universo paralelo.
+
+PROTAGONISTA
+- A história acompanha um jovem sobrevivente de uma aldeia saqueada e destruída.
+- Depois da tragédia, o protagonista é acolhido por uma caravana de guerreiros de origem bantu e cresce num ambiente de viagem, caça, sobrevivência, histórias e aprendizagem.
+- É corajoso e destemido, mas não deve ser um herói perfeito.
+- A motivação central é justiça, conhecimento e libertação do seu povo — não vingança gratuita.
+- Deve manter humanidade, contradições, limites, relações e capacidade de escolha.
+- A identidade e apresentação final do protagonista ainda estão por decidir. Preserve essa flexibilidade e não escreva uma história que dependa de uma decisão prematura sobre género.
+
+RAINHA NJINGA
+- Njinga a Mbande é uma referência histórica central do universo e uma personagem importante que o protagonista pode encontrar em momentos específicos.
+- Não deve aparecer constantemente nem substituir o protagonista. A sua função narrativa aproxima-se de uma figura de orientação rara, experiente e influente, semelhante ao papel de mentor de Paarthurnax em Skyrim apenas no sentido funcional; não copie diálogos, personalidade ou enredo.
+- A personagem deve ser construída com pesquisa histórica, contexto político e respeito pela complexidade da figura.
+- A narrativa pode ficcionalizar encontros e acontecimentos, mas deve distinguir claramente o que é documentado, o que pertence à tradição oral e o que é criação original do jogo.
+
+ENQUADRAMENTO HISTÓRICO
+Antes de fixar o ano da campanha, prepare uma cronologia de referência com fontes credíveis.
+- Njinga nasceu por volta de 1581/1582.
+- Foi enviada como embaixadora a Luanda em 1622.
+- Tornou-se soberana do Ndongo em 1624.
+- Perdeu o controlo do Ndongo durante as campanhas portuguesas de 1626–1629 e consolidou a sua posição em Matamba por volta de 1630/1631.
+- A aliança com os neerlandeses em Luanda ocorreu entre 1641 e 1648.
+- Morreu em 1663.
+Uma janela preliminar entre 1626 e 1631 pode servir a uma narrativa sobre a transição para Matamba, mas não é uma decisão final. Confirme cronologia, nomes, títulos, locais e acontecimentos antes de os transformar em canon do jogo.
+
+A história de uma pegada gigante numa pedra e do desaparecimento de Njinga perante perseguidores não está confirmada pelas fontes históricas consultadas. Caso o autor queira manter esse elemento, trate-o como lenda ou invenção ficcional dentro do universo, nunca como facto histórico comprovado.
+
+UNIVERSO E CONTOS
+- Inclua contos, entidades, espíritos, monstros, animais e figuras inspiradas no folclore angolano e em outras tradições africanas pesquisadas.
+- Não trate África como uma única cultura, religião ou mitologia. Identifique a origem regional e cultural de cada inspiração sempre que conhecida.
+- Algumas entidades podem ser benéficas, outras hostis e outras ambíguas ou neutras.
+- Algumas podem pedir ajuda, outras provocar conflitos, exigir investigação, proteger lugares, ser caçadas ou precisar de ser derrotadas.
+- Evite reduzir todas as entidades a inimigos. A relação com elas deve criar decisões, consequências e histórias.
+- Os contos devem ser reinterpretados com liberdade autoral, sem apagar a origem das tradições que os inspiram.
+
+ESTRUTURA NARRATIVA E MISSÕES
+- A campanha deve combinar história principal, encontros ocasionais com figuras importantes, missões de aldeias, pedidos de NPCs, caça a criaturas, dungeons, exploração e histórias locais.
+- As missões devem ter contexto, motivação e consequências. Evite tarefas repetitivas sem significado.
+- A narrativa deve emergir também do ambiente, dos objetos, dos diálogos, dos rumores e dos locais descobertos.
+- O jogador deve poder explorar, falar com personagens, negociar, comprar, melhorar equipamento e capacidades e descobrir histórias.
+
+VERIFICAÇÃO
+- Mantenha uma ficha por personagem histórico, criatura ou conto inspirado numa tradição real.
+- Separe factos históricos, relatos de fontes, tradição oral documentada e invenção autoral.
+- Verifique se os acontecimentos e as datas são compatíveis com a cronologia escolhida.
+- Revise nomes, termos e referências culturais com cuidado; não invente uma origem cultural quando ela for desconhecida.
+- Teste se as missões têm objetivos claros e se as escolhas ou resultados produzem consequências coerentes.
+
+PRONTO QUANDO
+A história principal, o protagonista, a função de Njinga e as primeiras histórias locais formam uma narrativa coerente, autoral e historicamente informada, sem transformar a ficção em alegação histórica.
