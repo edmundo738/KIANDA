@@ -1,0 +1,55 @@
+Desenvolva um sistema de combate de ação que combine referências de Dark Souls, Sekiro e hack-and-slash, mas que tenha identidade e regras próprias. Não copie diretamente sistemas, animações, interfaces, inimigos ou encontros desses jogos.
+
+FILOSOFIA DE COMBATE
+- O combate deve ser responsivo, legível, satisfatório e baseado em decisões.
+- De Dark Souls: compromisso das ações, posicionamento, leitura de padrões, risco e recompensa.
+- De Sekiro: precisão defensiva, deflexão/aparo, pressão e resposta ao comportamento do inimigo.
+- De hack-and-slash: encadeamento de ataques, variedade de movimentos e ritmo quando o contexto permitir.
+- Não tente ativar todas estas características em todas as ações. Cada mecânica deve ter função clara e comunicar-se com as restantes.
+
+SISTEMAS A DESENVOLVER
+Prototipe e teste gradualmente:
+- Ataques principais e ataques alternativos.
+- Esquiva ou rolamento com janela de invulnerabilidade definida e testável, se adotada.
+- Defesa, paragem ou deflexão, com feedback claro de sucesso e falha.
+- Reação a impacto, interrupção, stagger e recuperação.
+- Gestão de distância, direção, alcance e prioridade de alvos.
+- Combos e habilidades especiais.
+- Chefes com padrões identificáveis, fases coerentes e oportunidades de resposta.
+
+Não introduza stamina, durabilidade de armas, parry obrigatório ou penalizações de morte sem primeiro verificar se são adequados à experiência pretendida. Proponha a regra mínima, implemente-a numa fatia de combate e valide-a.
+
+INIMIGOS E CRIATURAS
+- Deve existir variedade de mobs, animais, entidades e monstros inspirados em contos e mitologias pesquisadas.
+- Inimigos diferentes precisam de silhuetas, comportamentos, ataques, ritmos e respostas distintos.
+- A IA deve considerar distância, visibilidade, estado do inimigo, obstáculos, jogador e contexto do encontro.
+- Use estados de comportamento claros: patrulha, observação, aproximação, ataque, defesa, recuo, procura, atordoamento e morte, conforme o tipo de inimigo.
+- Não use apenas mais vida e mais dano para criar dificuldade.
+- Encontros devem ser testados com mais de um inimigo, em espaços abertos e apertados.
+
+PROGRESSÃO RPG E METROIDVANIA
+- Permita crescimento do protagonista através de habilidades, equipamento, melhorias e conhecimento.
+- A progressão deve afetar a jogabilidade, não apenas aumentar números.
+- Algumas habilidades podem desbloquear caminhos e novas possibilidades de exploração.
+- Recompensas e economia devem ter propósito e evitar grind artificial.
+- Missões, NPCs, aldeias e dungeons devem ligar-se à progressão e ao mundo.
+
+ELEMENTOS ROGUELITE E COLECIONÁVEIS
+- A visão inclui elementos roguelite e um pequeno toque de coleção inspirado em gacha.
+- Ainda não está definido se haverá reinício de runs, morte permanente, sorteios ou outro modelo. Não implemente perda total de progresso nem monetização aleatória sem decisão explícita.
+- Prefira inicialmente testar recompensas colecionáveis, entidades, artefactos, capacidades ou descobertas integradas na exploração.
+- Explique o papel de cada elemento roguelite e como ele se relaciona com a campanha principal.
+
+GAME FEEL
+Use hit-stop, impacto sonoro, efeitos de contacto, recuo, tremor de câmara moderado, partículas e animações de reação quando servirem o impacto. Não use efeitos para mascarar colisões erradas ou animações fracas.
+
+VERIFICAÇÃO
+- Teste cada ação isoladamente e em sequência.
+- Confirme alcance, janela ativa, recuperação, colisão e prioridade dos ataques.
+- Teste esquiva, defesa e deflexão em diferentes momentos do ataque inimigo.
+- Teste o comportamento dos inimigos quando perdem o jogador, encontram obstáculos ou recebem dano.
+- Faça testes de combate contra vários inimigos e não apenas contra um alvo parado.
+- Registe bugs, estados impossíveis, ataques que não acertam, acertos sem contacto e animações que não correspondem à lógica.
+
+PRONTO QUANDO
+Existe um pequeno encontro jogável em que o jogador consegue atacar, defender-se, esquivar-se e derrotar inimigos com feedback claro, sem erros de estado, colisão ou animação.
