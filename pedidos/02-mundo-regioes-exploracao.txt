@@ -44,3 +44,23 @@ VERIFICAÇÃO
 
 PRONTO QUANDO
 A primeira fatia contém uma região explorável com terreno 3D coerente, pelo menos uma ligação real a outra área e uma estrutura que demonstre descoberta, navegação e regresso sem depender de um mapa artificialmente enorme.
+
+
+PRIMEIRA REGIÃO URBANA — PRAÇA CENTRAL
+A primeira região urbana de KIANDA deve apresentar uma cidade ficcional de fantasia histórica, com estética PSX modernizada: volumes low-poly, composição forte, silhuetas claras, iluminação contemporânea, névoa atmosférica, sombras e materiais estilizados.
+
+A cidade deve incluir uma praça central viva, mercado de rua, igreja antiga, fortaleza elevada, casas coloniais, núcleos de arquitetura tradicional africana e ruas que indiquem continuidade para outros bairros e regiões. A composição deve fazer sentido como uma povoação habitada, com zonas de circulação, edifícios institucionais, comércio, habitação e marcos visuais.
+
+Elementos essenciais:
+- Praça central pavimentada, com espaço público, poço ou fonte, bancos e iluminação.
+- Mercado com bancas, lonas, comerciantes, cestos, cerâmica, tecidos, alimentos e produtos.
+- Igreja de arquitetura antiga, com fachada caiada, base de pedra, torre sineira, porta de madeira e cobertura tradicional.
+- Fortaleza ou estrutura militar elevada, com muralhas, portão, baluartes e relação visual com a cidade.
+- Arquitetura colonial antiga em casas baixas, armazéns, varandas, portadas, reboco gasto, madeira e telha.
+- Elementos tradicionais africanos em materiais, técnicas construtivas, adobe, madeira, palha, objetos, cerâmica, cestos e padrões têxteis pesquisados.
+- Habitantes, vendedores, trabalhadores, guardas e visitantes que deem vida à praça.
+- Ruas de terra batida e caminhos de saída que liguem a cidade ao mundo semiaberto.
+
+A cidade deve misturar as referências arquitetónicas com a identidade cultural do universo de KIANDA, sem parecer uma reprodução genérica de uma cidade europeia nem uma colagem de símbolos africanos sem contexto. A inspiração histórica deve ser pesquisada e a cidade final será um composto ficcional, não uma reconstrução documental de Luanda.
+
+O cenário deve ser pensado como uma região jogável, com espaço suficiente para movimentação, exploração, combate e interação com NPCs. Os edifícios devem ter escala coerente, fachadas legíveis, colisões consistentes e ruas navegáveis. A praça deve parecer habitada mesmo quando o jogador está parado, através de pessoas, atividades, som ambiente e detalhes de uso quotidiano.
