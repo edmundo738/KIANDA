@@ -1,9 +1,9 @@
-; KIANDA training-zone prototype — Godot 4.7.2
+; KIANDA — Praça Central, primeiro ambiente urbano
 config_version=5
 
 [application]
-config/name="KIANDA — Zona de Treino"
-run/main_scene="res://scenes/training/training_ground.tscn"
+config/name="KIANDA"
+run/main_scene="res://scenes/regions/central_square.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [display]
