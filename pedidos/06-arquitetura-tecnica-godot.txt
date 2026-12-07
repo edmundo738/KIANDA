@@ -1,0 +1,65 @@
+Trabalhe na arquitetura técnica real de KIANDA. O objetivo é ter uma base pequena, clara, extensível e fácil de validar. Não quero uma arquitetura genérica enorme nem um motor próprio.
+
+MOTOR E AMBIENTE
+- O motor escolhido é Godot 4.7.2.
+- O ambiente principal do criador é Windows 11, com Godot e Blender.
+- Não migre para Unity, Unreal, GameMaker ou outro motor.
+- Não crie um motor de jogo próprio. Use Godot e construa apenas os sistemas específicos de que KIANDA precisa.
+- Antes de alterar versões, plugins ou dependências, verifique a necessidade técnica e a compatibilidade.
+
+PRINCÍPIOS
+- Simplicidade antes de abstração.
+- Separação clara entre lógica, apresentação, dados e conteúdo de cada região.
+- Sistemas reutilizáveis apenas quando existirem casos reais que justifiquem a reutilização.
+- A lógica do jogador não deve depender de nomes específicos de nós, caminhos fixos de uma única cena ou propriedades internas de uma região.
+- A arquitetura deve permitir testar sistemas isoladamente e executar testes headless quando possível.
+- Evite singletons globais desnecessários, dependências circulares e scripts monolíticos.
+
+REGIÕES
+- Cada região deve poder funcionar como uma cena independente.
+- Entradas e saídas devem identificar a região de destino e o ponto de chegada.
+- Um gestor de transição deve coordenar a mudança de região e preservar o estado necessário.
+- A configuração da região deve declarar o modo de câmara, movimento, ambiente e regras específicas.
+- A lógica comum do jogador, combate e progressão deve permanecer desacoplada da geometria e dos nomes internos de cada região.
+
+DADOS
+- Use Resources tipados para dados de inimigos, itens, habilidades e configurações de região quando isso reduzir acoplamento e duplicação.
+- Não crie um sistema de dados genérico antes de existirem necessidades concretas.
+- Mantenha os dados separados dos scripts quando facilitar edição, balanceamento e testes.
+
+ORGANIZAÇÃO
+Respeite a estrutura existente sempre que ela já estiver adequada. Como referência, o projeto pode organizar-se em:
+- scenes/actors/player
+- scenes/actors/enemies
+- scenes/areas
+- scenes/props
+- scripts/characters
+- scripts/combat
+- scripts/world
+- art/source
+- art/materials
+- audio
+- data
+- design
+- tests
+
+Não mova ficheiros só para fazer a árvore parecer mais bonita. Toda alteração de estrutura deve ter uma razão funcional.
+
+INTEGRIDADE DO REPOSITÓRIO
+- Leia o README e os ficheiros relacionados antes de alterar.
+- Trabalhe na branch indicada pelo proprietário.
+- Verifique o estado e o histórico antes de operações destrutivas.
+- Preserve cenas, scripts, assets, addons e testes que já funcionam.
+- Nunca substitua o projeto inteiro por uma versão simplificada.
+- Não apague recursos desconhecidos sem primeiro rastrear as referências.
+- Não comite ficheiros temporários, caches, builds locais ou ferramentas ignoradas pelo Git.
+
+VERIFICAÇÃO TÉCNICA
+- Execute os testes disponíveis, incluindo os scripts headless existentes.
+- Faça verificações de parsing, importação de recursos, referências a cenas, sinais, caminhos e dependências.
+- Teste no Godot gráfico do Windows quando a validação depender de renderização, input, animação ou interação visual.
+- Testes headless não substituem testes gráficos.
+- Registe claramente o comando executado, o resultado e o que não pôde ser testado.
+
+PRONTO QUANDO
+A arquitetura suporta a fatia vertical do jogo sem dependências frágeis, sem regressões e sem abstrações desnecessárias, e permite acrescentar novas regiões e sistemas sem reescrever o núcleo.
