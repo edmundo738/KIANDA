@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/player_controller.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://art/prototype/hero/directional_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://scripts/characters/directional_billboard.gd" id="3_billboard"]
+[ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="4_combat"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.34
@@ -35,3 +36,6 @@ cast_shadow = 0
 position = Vector3(0, 0.88, 0)
 sprite_frames = ExtResource("2_frames")
 script = ExtResource("3_billboard")
+
+[node name="CombatController" type="Node" parent="."]
+script = ExtResource("4_combat")
