@@ -78,6 +78,10 @@ Manter cada região como uma cena independente. Portas/saídas usam identificado
 
 Uma anotação anterior de execução bem-sucedida e de um binário local não corresponde ao estado deste workspace. Não considerar qualquer teste do motor aprovado até ser repetido com Godot disponível. Mesmo os testes headless não substituem a inspeção visual no Godot gráfico do Windows.
 
+## Preview de browser (não é a build Godot)
+
+`preview/` contém uma pré-visualização jogável simplificada em Three.js para inspeção rápida no browser. Inicia com `cd preview && npm install && npm run dev`; usa WASD, J/ratinho esquerdo, segurar L, K, Shift e botão direito + arrastar. É um espelho de protótipo, não executa as cenas nem scripts do Godot e não substitui os testes do motor. Reutiliza os sprites do projeto, incluindo ciclos procedurais provisórios.
+
 ## Próxima validação
 
 Abre `project.godot` no Windows 11, executa a cena e confirma leitura do recorte, comportamento do billboard nas oito direções e controlos. As quatro poses existentes não validam ainda os ângulos diagonais nem uma animação de caminhada.

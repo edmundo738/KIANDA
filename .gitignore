@@ -1,6 +1,10 @@
 # Local compiled tools (large, machine-specific binaries)
 .local-tools/
 
+# Web preview dependencies and build output
+preview/node_modules/
+preview/dist/
+
 # Godot 4.2+ specific ignores
 ~*.dll
 
