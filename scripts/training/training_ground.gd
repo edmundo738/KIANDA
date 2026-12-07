@@ -18,7 +18,7 @@ const TASK_LABELS := {
 }
 
 var player: CharacterBody3D
-var camera: Camera3D
+var camera: KiandaTrainingCamera
 var hud: KiandaTrainingHUD
 var dummy: TrainingDummy
 var gate_body: StaticBody3D
@@ -165,11 +165,18 @@ func _build_terrain() -> void:
 	terrain_visual.mesh = terrain_mesh
 	terrain_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	terrain_body.add_child(terrain_visual)
-	var terrain_collision := CollisionShape3D.new()
-	terrain_collision.name = "TerrainCollision"
-	terrain_collision.shape = terrain_mesh.create_trimesh_shape()
-	terrain_body.add_child(terrain_collision)
 	add_child(terrain_body)
+
+	# Reliable walkable courtyard apron; the sculpted mesh remains visual and extends into the hills.
+	var courtyard_floor := StaticBody3D.new()
+	courtyard_floor.name = "CourtyardWalkableApron"
+	var floor_collision := CollisionShape3D.new()
+	var floor_shape := BoxShape3D.new()
+	floor_shape.size = Vector3(19.0, 0.24, 17.0)
+	floor_collision.shape = floor_shape
+	floor_collision.position = Vector3(0.0, -0.12, 1.0)
+	courtyard_floor.add_child(floor_collision)
+	add_child(courtyard_floor)
 
 	# Warm dirt path guides the eye from the courtyard toward the river crossing.
 	for i in range(12):
@@ -256,6 +263,15 @@ func _build_river_and_bridge() -> void:
 	var bridge := StaticBody3D.new()
 	bridge.name = "MulembaBridge"
 	add_child(bridge)
+	var far_bank_walkable := StaticBody3D.new()
+	far_bank_walkable.name = "FarBankWalkable"
+	var far_bank_shape := CollisionShape3D.new()
+	var far_bank_box := BoxShape3D.new()
+	far_bank_box.size = Vector3(34.0, 0.3, 8.0)
+	far_bank_shape.shape = far_bank_box
+	far_bank_shape.position = Vector3(0.0, -0.05, -17.2)
+	far_bank_walkable.add_child(far_bank_shape)
+	add_child(far_bank_walkable)
 	for i in range(13):
 		var z := -12.8 + float(i) * 0.47
 		var plank_body := StaticBody3D.new()
@@ -570,9 +586,8 @@ func _build_player_and_camera() -> void:
 	player.position = Vector3(0.0, _terrain_height(0.0, 3.3) + 0.02, 3.3)
 	add_child(player)
 
-	camera = Camera3D.new()
+	camera = CAMERA_SCRIPT.new() as KiandaTrainingCamera
 	camera.name = "Camera"
-	camera.set_script(CAMERA_SCRIPT)
 	camera.current = true
 	camera.position = Vector3(0.0, 7.4, 10.0)
 	camera.far = 180.0

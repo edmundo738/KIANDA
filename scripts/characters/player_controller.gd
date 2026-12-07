@@ -13,6 +13,7 @@ const Direction8 = preload("res://scripts/characters/direction8.gd")
 @export var dodge_duration: float = 0.17
 @export var dodge_cooldown: float = 0.48
 @export var gravity: float = 16.0
+@export var jump_velocity: float = 5.4
 @export var camera_path: NodePath = NodePath("../Camera")
 
 var facing_index: int = Direction8.Facing.NORTH
@@ -75,7 +76,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, target_velocity.z, response * delta)
 
 	if is_on_floor():
-		velocity.y = 0.0
+		if Input.is_action_just_pressed("jump"):
+			velocity.y = jump_velocity
+		else:
+			velocity.y = 0.0
 	else:
 		velocity.y -= gravity * delta
 

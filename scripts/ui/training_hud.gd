@@ -99,7 +99,8 @@ func _build_interface() -> void:
 	resource_column.add_child(_combo_label)
 
 	var controls_panel := _make_panel(Vector2(370, 690), Vector2(700, 72))
-	var controls := _label("WASD / SETAS  MOVER     J  LANÇA     K / RMB  PULSO     ESPAÇO  ESQUIVA\nQ / C ou arrastar botão do meio  RODAR CÂMARA     1–4  VISTAS     E  INTERAGIR", 10, PAPER)
+	var controls := _label("WASD / SETAS  MOVER     CLIQUE ESQUERDO / J  LANÇA     K  PULSO     SHIFT  ESQUIVA / ESPAÇO  SALTO\nARRASTAR BOTÃO DIREITO  RODAR CÂMARA     RODA DO RATO  ZOOM     1–4  VISTAS     E  INTERAGIR", 10, PAPER)
+	controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_panel.add_child(controls)
 
@@ -123,6 +124,7 @@ func _make_panel(at: Vector2, size: Vector2) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.position = at
 	panel.custom_minimum_size = size
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
 	style.bg_color = PANEL
 	style.border_color = Color("#7e6542")

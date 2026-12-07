@@ -8,14 +8,27 @@ const Direction8 = preload("res://scripts/characters/direction8.gd")
 var facing_index: int = Direction8.Facing.NORTH
 var is_moving: bool = false
 var _missing_animation_reported: Dictionary = {}
+var _phase := 0.0
+var _home_y := 0.88
+var _home_scale := Vector3.ONE
 
 
 func _ready() -> void:
+	_home_y = position.y
+	_home_scale = scale
 	billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	pixel_size = pixel_height_in_world / 690.0
 	shaded = true
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_update_animation()
+
+
+func _process(delta: float) -> void:
+	_phase += delta * (11.5 if is_moving else 2.1)
+	var bob := sin(_phase) * (0.035 if is_moving else 0.012)
+	position.y = _home_y + bob
+	var squash := 1.0 - absf(sin(_phase)) * (0.035 if is_moving else 0.012)
+	scale = Vector3(_home_scale.x * (1.0 + (1.0 - squash) * 0.45), _home_scale.y * squash, _home_scale.z)
 
 
 func set_facing(direction: int, moving: bool) -> void:

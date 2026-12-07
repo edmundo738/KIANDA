@@ -7,19 +7,21 @@ class_name KiandaTrainingCamera
 @export var follow_smoothing: float = 9.0
 
 const CAMERA_MODES := {
-	1: {"label": "OBLÍQUA", "pitch": 29.0, "distance": 13.0, "ortho": 11.5, "perspective": false},
-	2: {"label": "ALTA", "pitch": 68.0, "distance": 15.0, "ortho": 14.0, "perspective": false},
-	3: {"label": "LATERAL", "pitch": 8.0, "distance": 13.0, "ortho": 10.0, "perspective": false},
-	4: {"label": "CINEMÁTICA", "pitch": 20.0, "distance": 7.5, "ortho": 9.5, "perspective": true},
+	1: {"label": "OBLÍQUA", "pitch": 32.0, "distance": 14.0, "fov": 50.0},
+	2: {"label": "ALTA", "pitch": 57.0, "distance": 15.5, "fov": 52.0},
+	3: {"label": "LATERAL", "pitch": 16.0, "distance": 13.5, "fov": 48.0},
+	4: {"label": "CINEMÁTICA", "pitch": 25.0, "distance": 9.0, "fov": 43.0},
 }
 
 var target: Node3D
 var mode_index: int = 1
 var orbit_yaw: float = 0.0
+var _pitch_degrees: float = 32.0
 var camera_label: String = "OBLÍQUA"
 var _pitch_radians: float = deg_to_rad(29.0)
 var _distance: float = 13.0
-var _ortho_target: float = 11.5
+var _min_zoom: float = 7.0
+var _max_zoom: float = 21.0
 var _shake_strength: float = 0.0
 var _shake_decay: float = 0.0
 var _shake_clock: float = 0.0
@@ -27,6 +29,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	add_to_group("kianda_camera")
 	target = get_node_or_null(target_path) as Node3D
 	_rng.randomize()
@@ -66,14 +69,22 @@ func _process(delta: float) -> void:
 	else:
 		_shake_strength = 0.0
 
-	if projection == Camera3D.PROJECTION_ORTHOGONAL:
-		size = lerpf(size, _ortho_target, blend)
 	look_at(focus, Vector3.UP)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed("camera_drag"):
 		orbit_yaw -= event.relative.x * drag_sensitivity
+		_pitch_degrees = clampf(_pitch_degrees + event.relative.y * 0.22, 12.0, 70.0)
+		_pitch_radians = deg_to_rad(_pitch_degrees)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_distance = clampf(_distance - 1.1, _min_zoom, _max_zoom)
+			get_viewport().set_input_as_handled()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_distance = clampf(_distance + 1.1, _min_zoom, _max_zoom)
+			get_viewport().set_input_as_handled()
 
 
 func set_camera_shake(amount: float, decay: float = 13.0) -> void:
@@ -87,11 +98,8 @@ func _set_mode(index: int) -> void:
 	mode_index = index
 	var preset: Dictionary = CAMERA_MODES[index]
 	camera_label = str(preset["label"])
-	_pitch_radians = deg_to_rad(float(preset["pitch"]))
-	_distance = float(preset["distance"])
-	_ortho_target = float(preset["ortho"])
-	projection = Camera3D.PROJECTION_PERSPECTIVE if bool(preset["perspective"]) else Camera3D.PROJECTION_ORTHOGONAL
-	if projection == Camera3D.PROJECTION_PERSPECTIVE:
-		fov = 48.0
-	else:
-		size = _ortho_target
+	_pitch_degrees = float(preset["pitch"])
+	_pitch_radians = deg_to_rad(_pitch_degrees)
+	_distance = clampf(float(preset["distance"]), _min_zoom, _max_zoom)
+	projection = Camera3D.PROJECTION_PERSPECTIVE
+	fov = float(preset["fov"])
