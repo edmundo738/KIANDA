@@ -23,6 +23,10 @@ func _run() -> void:
 		_check(sprite.billboard == BaseMaterial3D.BILLBOARD_FIXED_Y, "sprite billboards while keeping world-up")
 		_check(sprite.sprite_frames != null, "directional SpriteFrames resource loads")
 		_check(sprite.pixel_size > 0.0, "sprite pixel scale is configured")
+		var front_texture := sprite.sprite_frames.get_frame_texture(&"idle_north", 0) as Texture2D
+		if front_texture != null:
+			var front_image := front_texture.get_image()
+			_check(front_image.get_pixel(0, 0).a == 0.0, "hero cutout has transparent exterior, no grey rectangle")
 		for i in range(DIRECTION8.NAMES.size()):
 			var idle_name := StringName("idle_%s" % DIRECTION8.NAMES[i])
 			_check(sprite.sprite_frames.has_animation(idle_name), "idle art slot exists for %s" % DIRECTION8.NAMES[i])
@@ -34,7 +38,18 @@ func _run() -> void:
 			sprite.set_facing(i, false)
 			_check(sprite.animation == idle_name, "idle selects correct view: %s" % DIRECTION8.NAMES[i])
 			sprite.set_facing(i, true)
-			_check(sprite.animation == idle_name, "walk falls back safely without walk-cycle art: %s" % DIRECTION8.NAMES[i])
+			var walk_name := StringName("walk_%s" % DIRECTION8.NAMES[i])
+			var expected_walk := walk_name if sprite.sprite_frames.has_animation(walk_name) else idle_name
+			_check(sprite.animation == expected_walk, "locomotion selects available directional cycle: %s" % DIRECTION8.NAMES[i])
+		_check(sprite.sprite_frames.has_animation(&"walk_north"), "six-frame front-facing walk cycle is authored")
+		_check(sprite.sprite_frames.get_frame_count(&"walk_north") == 6, "walk cycle has six ordered frames")
+		_check(sprite.sprite_frames.has_animation(&"attack_north"), "front-facing spear-cut animation exists")
+		_check(sprite.sprite_frames.get_frame_count(&"attack_north") == 4, "spear cut has four key frames")
+		sprite.set_facing(DIRECTION8.Facing.NORTH, true)
+		sprite.play_action("attack", 0.28)
+		_check(sprite.animation == &"attack_north", "attack state selects attack frames, not idle")
+		await create_timer(0.36).timeout
+		_check(sprite.animation == &"walk_north", "one-shot attack returns to locomotion cycle")
 
 	if is_instance_valid(player):
 		player.queue_free()

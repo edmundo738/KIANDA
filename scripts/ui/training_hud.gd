@@ -38,6 +38,10 @@ func set_resources(health: float, stamina: float, spirit: float, combo: int) -> 
 		_combo_label.add_theme_color_override("font_color", GOLD if combo > 0 else MUTED)
 
 
+func set_charge(ratio: float) -> void:
+	_set_bar("charge", ratio * 100.0)
+
+
 func set_camera_mode(mode_name: String) -> void:
 	if is_instance_valid(_camera_label):
 		_camera_label.text = "CÂMARA  /  %s" % mode_name
@@ -87,7 +91,7 @@ func _build_interface() -> void:
 	_camera_label = _label("CÂMARA  /  OBLÍQUA", 13, GOLD)
 	camera_panel.add_child(_camera_label)
 
-	var resource_panel := _make_panel(Vector2(24, 618), Vector2(305, 150))
+	var resource_panel := _make_panel(Vector2(24, 592), Vector2(305, 184))
 	var resource_column := VBoxContainer.new()
 	resource_column.add_theme_constant_override("separation", 8)
 	resource_panel.add_child(resource_column)
@@ -95,11 +99,12 @@ func _build_interface() -> void:
 	_add_bar(resource_column, "health", "VIGOR", Color("#cc6650"))
 	_add_bar(resource_column, "stamina", "FÔLEGO", Color("#d8a84e"))
 	_add_bar(resource_column, "spirit", "ESPÍRITO", Color("#51b6a7"))
+	_add_bar(resource_column, "charge", "CARGA", Color("#e7aa49"))
 	_combo_label = _label("LANÇA  ·  PRONTA", 11, MUTED)
 	resource_column.add_child(_combo_label)
 
 	var controls_panel := _make_panel(Vector2(370, 690), Vector2(700, 72))
-	var controls := _label("WASD / SETAS  MOVER     CLIQUE ESQUERDO / J  LANÇA     K  PULSO     SHIFT  ESQUIVA / ESPAÇO  SALTO\nARRASTAR BOTÃO DIREITO  RODAR CÂMARA     RODA DO RATO  ZOOM     1–4  VISTAS     E  INTERAGIR", 10, PAPER)
+	var controls := _label("WASD / SETAS  MOVER     CLIQUE ESQUERDO / J  COMBO     SEGURAR L  CARREGAR GOLPE     K  PULSO\nSHIFT  ESQUIVA     ESPAÇO  SALTO     BOTÃO DIREITO + ARRASTAR  RODAR     RODA DO RATO  ZOOM     E  INTERAGIR", 10, PAPER)
 	controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_panel.add_child(controls)

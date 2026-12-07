@@ -20,7 +20,7 @@ Godot 4.7.2 é o motor escolhido. Não o substituir por outro sem uma necessidad
 
 ## Primeiro marco: fatia vertical inicial
 
-O repositório agora contém uma base executável para começar a validar a direção:
+O projeto contém uma base de protótipo destinada à validação da direção (execução no motor ainda não confirmada neste workspace):
 
 - `project.godot`: projeto Godot 4.7, configurado para renderização compatível;
 - `scenes/main.tscn`: cena de entrada;
@@ -30,13 +30,13 @@ O repositório agora contém uma base executável para começar a validar a dire
 - `scripts/characters/direction8.gd`: oito setores com histerese para evitar troca nervosa junto às fronteiras.
 - `art/prototype/hero/`: recortes temporários da folha de personagem fornecida pelo proprietário.
 
-Controlos: **WASD** para mover relativamente à câmara e **Espaço** para saltar. O billboard fica vertical, segue a câmara e seleciona um dos oito slots de orientação. A referência fornecida tem quatro poses (frente, costas e dois perfis), por isso as diagonais reutilizam provisoriamente a pose cardinal mais próxima; ainda faltam vistas diagonais únicas e ciclos de caminhada. Isso é uma limitação conhecida, não arte final.
+Controlos configurados: **WASD** para mover relativamente à câmara e **Espaço** para saltar. O código configura o billboard vertical e a seleção de oito slots; funcionamento visual e comportamento em runtime ainda não foram confirmados neste workspace. A referência fornecida tem quatro poses (frente, costas e dois perfis), por isso as diagonais reutilizam provisoriamente a pose cardinal mais próxima; ainda faltam vistas diagonais únicas e ciclos de caminhada. Isso é uma limitação conhecida, não arte final.
 
 A clareira, caixas de referência, terreno, colisões e HUD continuam provisórios. Os próximos sistemas só devem ser adicionados depois da validação visual do movimento e da orientação no Windows.
 
 ### Abrir no Windows 11
 
-Abre o Godot que já tens, importa/abre a pasta deste repositório (`project.godot`) e carrega em **Executar Projeto** (F6/F5). Para controlo por linha de comandos no ambiente Linux do agente, o binário compilado localmente está em `.local-tools/godot/godot`; essa pasta é ignorada pelo Git e não faz parte dos ficheiros do jogo.
+No Windows 11, abre o Godot 4.7.2, importa/abre a pasta deste repositório (`project.godot`) e carrega em **Executar Projeto** (F6/F5). O ambiente Linux desta sessão não tem atualmente um executável Godot local.
 
 ## Organização sugerida no Godot
 
@@ -71,12 +71,12 @@ Manter cada região como uma cena independente. Portas/saídas usam identificado
 ## Ambiente e validação
 
 - O proprietário informou que desenvolve no Windows 11 com Godot 4.7.2 e Blender.
-- No ambiente Linux do agente, `.local-tools/godot/godot --version` identifica `4.7.2.stable.custom_build`. É um executável local ignorado pelo Git, não uma instalação Windows.
+- O executável Godot não está disponível neste workspace (verificado em 2026-12-06). Uma tentativa de obter a release oficial falhou durante o download; não foi possível executar o motor.
 - Blender não está funcionalmente disponível no ambiente Linux do agente; o módulo `bpy` também não carrega por dependências nativas ausentes.
-- Testes headless reproduzíveis no Linux do agente: `tests/run_headless.sh` (ou define `GODOT_BIN`).
+- Testes headless previstos: `tests/run_headless.sh` (ou define `GODOT_BIN`). Executado em 2026-12-06: terminou com código 2 porque não encontrou o executável; os testes Godot não foram executados.
 - Testes no Windows (PowerShell): `./tests/run_headless.ps1 -GodotExe "C:/caminho/Godot_v4.7.2-stable_win64.exe"`.
 
-Os testes headless verificam lógica e integração, mas não substituem a inspeção visual do jogo no Godot gráfico do Windows.
+Uma anotação anterior de execução bem-sucedida e de um binário local não corresponde ao estado deste workspace. Não considerar qualquer teste do motor aprovado até ser repetido com Godot disponível. Mesmo os testes headless não substituem a inspeção visual no Godot gráfico do Windows.
 
 ## Próxima validação
 

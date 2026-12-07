@@ -15,3 +15,4 @@ fi
 "${GODOT_BIN}" --headless --path "${ROOT}" --script res://tests/direction8_test.gd
 "${GODOT_BIN}" --headless --path "${ROOT}" --script res://tests/player_scene_test.gd
 "${GODOT_BIN}" --headless --path "${ROOT}" --script res://tests/gameplay_smoke_test.gd
+"${GODOT_BIN}" --headless --path "${ROOT}" --script res://tests/training_runtime_smoke.gd

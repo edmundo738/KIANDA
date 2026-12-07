@@ -642,6 +642,7 @@ func _connect_gameplay() -> void:
 	var controller := player as KiandaPlayerController
 	var combat := player.get_node("CombatController") as KiandaPlayerCombat
 	combat.resource_changed.connect(hud.set_resources)
+	combat.charge_changed.connect(hud.set_charge)
 	combat.feedback.connect(hud.notify)
 	combat.attack_resolved.connect(_on_attack_resolved)
 	combat.spirit_pulse_used.connect(func() -> void: _complete_task("spirit"))

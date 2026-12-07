@@ -41,6 +41,11 @@ func _run() -> void:
 		push_error("Mouse orbit did not respond")
 		quit(1)
 		return
+	var controller := player as KiandaPlayerController
+	var dummy := ground.get_node("PracticeDummy") as TrainingDummy
+	player.global_position = Vector3(dummy.global_position.x, dummy.global_position.y + 0.02, dummy.global_position.z + 1.35)
+	player.velocity = Vector3.ZERO
+	controller.facing_world = Vector3.FORWARD
 	var combat := player.get_node("CombatController") as KiandaPlayerCombat
 	var left_click_mapped := false
 	for mapped_event in InputMap.action_get_events("attack"):
@@ -51,6 +56,27 @@ func _run() -> void:
 		push_error("Spear combo or left-click mapping is missing")
 		quit(1)
 		return
+	var dummy_health_before := dummy.health
+	for _frame in range(10):
+		await physics_frame
+	if dummy.health >= dummy_health_before:
+		push_error("Spear strike windup did not resolve damage on the training target")
+		quit(1)
+		return
+	for _frame in range(12):
+		await physics_frame
+	var heavy_health_before := dummy.health
+	var heavy_stamina_before := combat.stamina
+	Input.action_press("charge_attack")
+	for _frame in range(60):
+		await physics_frame
+	Input.action_release("charge_attack")
+	for _frame in range(10):
+		await physics_frame
+	if combat.stamina >= heavy_stamina_before or dummy.health >= heavy_health_before:
+		push_error("Held heavy attack did not spend stamina and strike the target")
+		quit(1)
+		return
 	var safe_position := player.global_position
 	player.global_position.y = -10.0
 	await physics_frame
@@ -59,5 +85,10 @@ func _run() -> void:
 		push_error("Fell-out-of-world recovery did not return to the safe point")
 		quit(1)
 		return
-	print("PASS training runtime: %.2f m movement, grounded, perspective/mouse controls, attack mapping and fall recovery" % moved)
+	for _frame in range(36):
+		await physics_frame
+	Engine.time_scale = 1.0
+	ground.queue_free()
+	await process_frame
+	print("PASS training runtime: %.2f m movement, grounded, perspective/mouse controls, attack mapping, strike and fall recovery" % moved)
 	quit()
