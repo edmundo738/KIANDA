@@ -1,0 +1,45 @@
+Construa e aperfeiçoe a experiência central de KIANDA. A prioridade é criar uma personagem agradável de controlar e um sistema de jogo que suporte diferentes tipos de fase sem perder coerência.
+
+PERSONAGEM JOGÁVEL
+- Deve existir uma personagem protagonista jogável, personalizável ao longo da progressão.
+- Não transforme o projeto num jogo com um elenco de várias personagens jogáveis. A intenção atual é uma protagonista principal.
+- A possibilidade de escolher uma apresentação masculina ou feminina ainda não está fechada. Não construa duas personagens completas nem duplique a arquitetura antes de essa decisão ser tomada.
+- A personagem é visualmente 2D, usando sprites direcionais/billboards num mundo que pode ser tridimensional.
+- A imagem deve manter escala, alinhamento ao chão, sombra, profundidade, orientação, colisão e leitura consistentes.
+- Use oito direções bem trabalhadas como objetivo inicial de orientação. Não simule oito direções apenas repetindo a mesma pose cardinal quando isso provocar erros visíveis. Se os recursos atuais ainda não tiverem todas as poses, documente a limitação e implemente uma transição tecnicamente limpa.
+
+MODOS DE MOVIMENTO E CÂMARA
+O jogo pode alternar a apresentação e os eixos de movimento conforme a região:
+- Vista superior ou inclinada, com deslocação no plano.
+- Vista lateral, com movimento limitado a duas dimensões.
+- Vista 2.5D, em que a personagem se move para a frente e para trás num espaço com profundidade visual.
+- Vista por trás ou em perspetiva, para áreas específicas que beneficiem dessa composição.
+- Câmaras e modos adicionais só devem ser criados quando houver uma necessidade de gameplay clara.
+
+A câmara não deve mudar de forma arbitrária. Cada área deve declarar o seu modo de apresentação e movimento. A lógica do jogador deve receber essa configuração sem ficar dependente de nomes de nós ou de particularidades de uma cena.
+
+GAME FEEL
+Trabalhe com atenção a:
+- Aceleração e desaceleração controladas, sem deslize involuntário.
+- Arranque, travagem, mudança de direção e resposta imediata aos comandos.
+- Salto, queda, aterragem e deteção de chão, nas áreas onde essas ações existirem.
+- Transições entre movimento, ataque, defesa, esquiva, dano e recuperação.
+- Animações com antecipação, contacto, recuperação e leitura clara.
+- Feedback visual e sonoro para ações importantes.
+- Colisões estáveis, sem ficar preso em paredes, atravessar chão ou saltar de forma imprevisível.
+
+ANIMAÇÃO
+- Priorize animações que respeitem o movimento e o contacto dos pés com o chão.
+- Evite poses rígidas, deslizamento dos pés, mudanças bruscas de orientação e deformações.
+- Combine animações desenhadas/renderizadas com controlo de movimento e correções procedurais apenas quando melhorarem o resultado.
+- A direção visual deve ser consistente entre as oito orientações e entre os diferentes modos de câmara.
+
+VERIFICAÇÃO
+- Teste as oito direções, incluindo mudanças lentas junto às fronteiras entre setores, para confirmar que a orientação não oscila.
+- Teste movimento junto a paredes, cantos, rampas, escadas, margens, obstáculos e limites de área.
+- Teste a mudança de modo de movimento/câmara entre duas regiões.
+- Capture imagens e vídeo com a personagem parada, a andar, a correr, a mudar de direção, a saltar e a interagir com o cenário.
+- Não considere a personagem validada apenas porque o sprite aparece na cena.
+
+PRONTO QUANDO
+A personagem responde de forma previsível, não desliza sem motivo, não atravessa geometria, mantém uma orientação legível em todas as direções implementadas e funciona em pelo menos um modo de movimento real da fatia vertical.
