@@ -113,7 +113,32 @@ func _build_floor() -> void:
 	_box(self, "EastRoad", Vector3(27, -0.03, 1), Vector3(22, 0.06, 4), EARTH)
 
 func _build_square() -> void:
-	_box(self, "CentralPaving", Vector3(0, 0.02, 0), Vector3(25, 0.12, 21), Color("#a3947b"))
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for z in range(-9, 10):
+		for x in range(-11, 12):
+			var origin := Vector3(float(x) * 1.15, 0.025, float(z) * 1.15)
+			var a := origin
+			var b := origin + Vector3(1.1, 0, 0)
+			var c := origin + Vector3(0, 0, 1.1)
+			var d := origin + Vector3(1.1, 0, 1.1)
+			var tint := Color("#9a8b73")
+			match rng.randi_range(0, 3):
+				1: tint = Color("#ad9b7d")
+				2: tint = Color("#887a65")
+				3: tint = Color("#b5a488")
+			for vertex in [a, c, b, b, c, d]:
+				tool.set_color(tint)
+				tool.add_vertex(vertex)
+	tool.generate_normals()
+	var paving := MeshInstance3D.new()
+	paving.name = "CentralPaving"
+	paving.mesh = tool.commit()
+	var paving_material := StandardMaterial3D.new()
+	paving_material.vertex_color_use_as_albedo = true
+	paving_material.roughness = 1.0
+	paving.material_override = paving_material
+	add_child(paving)
 	for side in [-1.0, 1.0]:
 		_box(self, "SquareKerb", Vector3(0, 0.1, side * 10.7), Vector3(26, 0.18, 0.28), DARK_STONE)
 		_box(self, "SquareKerb", Vector3(side * 12.85, 0.1, 0), Vector3(0.28, 0.18, 21.4), DARK_STONE)
@@ -248,9 +273,9 @@ func _tree(at: Vector3, baobab: bool, size: float) -> void:
 	add_child(tree)
 
 func _build_npcs() -> void:
-	_person("TextileMerchant", Vector3(-11, 0, 2.2), Color("#70423e"), GOLD, "Vendedora", "market_vendor")
-	_person("SpiceSeller", Vector3(-15.3, 0, -3.5), Color("#4f6758"), Color("#be8e53"), "Mercador", "spice_vendor")
-	_person("Potter", Vector3(15.3, 0, 4.2), Color("#87583f"), Color("#b8a17b"), "Oleiro", "potter")
+	_person("TextileMerchant", Vector3(-13.8, 0, 4.1), Color("#70423e"), GOLD, "Vendedora", "market_vendor")
+	_person("SpiceSeller", Vector3(-13.8, 0, -1.5), Color("#4f6758"), Color("#be8e53"), "Mercador", "spice_vendor")
+	_person("Potter", Vector3(13.8, 0, 6.2), Color("#87583f"), Color("#b8a17b"), "Oleiro", "potter")
 	_person("ChurchKeeper", Vector3(-8, 0, -11.6), Color("#72624f"), GOLD, "Zelador", "church_keeper")
 	_person("FortressGuard", Vector3(17.5, 0, -5.8), Color("#4a5149"), GOLD, "Guarda", "fortress_guard")
 	_person("PedestrianA", Vector3(-5, 0, 7.5), Color("#8f5941"), Color("#b98955"), "Habitante", "", true, 1.9, 0.55)
