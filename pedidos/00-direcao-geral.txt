@@ -1,0 +1,38 @@
+Este repositório contém KIANDA, um RPG de ação e aventura de fantasia histórica africana, desenvolvido em Godot. Leia primeiro este pedido e depois consulte o README, o projeto, as cenas, os scripts, os testes e os recursos existentes. O código atual do repositório é a fonte de verdade sobre o estado real do jogo.
+
+OBJETIVO PRINCIPAL
+Eleve KIANDA com qualidade profissional: corrija bugs, melhore a lógica, a jogabilidade, o game feel, a exploração, o combate, a direção visual e a arquitetura. Quero um jogo divertido, coerente, reconhecível e tecnicamente sólido — não apenas uma demonstração bonita ou um conjunto de sistemas sem ligação.
+
+A ambição visual e de acabamento é cinematográfica e inspirada em padrões de produção AAA, mas o projeto é autoral, de escopo independente e desenvolvido gradualmente. Não prometa qualidade AAA por adjetivos. Demonstre qualidade através de resultados observáveis, controlos precisos, animação convincente, boa composição, iluminação, som, estabilidade e testes.
+
+PRIORIDADES
+Quando houver conflito, use esta ordem:
+1. Jogabilidade, diversão e game feel.
+2. Lógica correta, estabilidade e ausência de bugs.
+3. Coerência entre combate, exploração, progressão e narrativa.
+4. Direção artística própria e legibilidade visual.
+5. Profundidade, densidade e variedade das regiões.
+6. Desempenho, manutenção e escopo sustentável.
+
+IDENTIDADE DO JOGO
+- Título: KIANDA.
+- Género: Action RPG, Metroidvania e Roguelite, com elementos de aventura e RPG clássico.
+- Universo: fantasia autoral inspirada na história, nos contos, nas tradições orais e em criaturas de Angola e de outras regiões africanas.
+- Estrutura: mundo semiaberto composto por regiões exploráveis, grandes o suficiente para permitir descoberta, mas ligadas de forma controlada e coerente.
+- Apresentação: mistura deliberada de personagem 2D, ambientes e terreno 3D, técnicas 2.5D e efeitos visuais que podem produzir uma leitura ilustrada ou 2D.
+- Plataforma e ferramentas atuais: Windows 11, Godot 4.7.2 e Blender.
+
+REGRAS DE PRODUÇÃO
+- Trabalhe primeiro com o projeto real. Não invente funcionalidades já existentes nem declare que algo está concluído sem verificar.
+- Preserve o que funciona. Não substitua o projeto inteiro, não apague sistemas e não faça reescritas globais sem evidência de que são necessárias.
+- Priorize construir e corrigir. Não transforme cada tarefa numa longa fase de planeamento ou pesquisa.
+- Faça pesquisa apenas quando ela resolver uma dúvida técnica, histórica ou artística concreta. Use as skills, ferramentas e MCPs adequados quando trouxerem benefício real.
+- Controle o consumo de tokens: leia os ficheiros relevantes, evite repetir contexto, não faça pesquisas amplas sem necessidade e entregue relatórios curtos e verificáveis.
+- Não peça autorização para correções normais e reversíveis dentro do pedido. Quando um ponto estiver realmente indefinido, preserve a flexibilidade e registe a decisão pendente.
+- Não esconda limitações. Diferencie claramente FACTO, OBSERVADO, INFERIDO, HIPÓTESE, DESCONHECIDO e NÃO TESTADO.
+
+PRINCÍPIO DE ESCOPO
+A visão completa pode chegar a 25–30 regiões, muitos inimigos, criaturas, dungeons, missões e sistemas de progressão. Isso é uma meta de longo prazo, não uma ordem para criar todo o conteúdo agora. Primeiro prove uma fatia vertical pequena, divertida e tecnicamente correta; depois amplie através de conteúdo reutilizável e regiões independentes.
+
+PRONTO QUANDO
+O resultado não é considerado pronto por apenas compilar. Deve funcionar no jogo, ter comportamento coerente, passar os testes relevantes, ser visualmente inspecionado e ter evidências do que foi realmente verificado.
