@@ -24,7 +24,7 @@ O Vite encaminha `/multiplayer` para o servidor da sala; o cliente usa URL relat
 
 ## WebGPU e assets
 
-Three.js tenta inicializar `WebGPURenderer`; se o browser não suportar WebGPU, usa `WebGLRenderer` e indica isso na interface. O cliente cria um espaço 3D com billboards 2D pixel-art. Os oito PNGs em `public/farm-assets/` são arte procedural original do protótipo (não arte final); podem ser regenerados com `python tools/generate_assets.py` usando Pillow.
+Three.js tenta inicializar `WebGPURenderer`; se o browser não suportar WebGPU, usa `WebGLRenderer` e indica isso na interface. O cliente cria um espaço 3D com billboards 2D pixel-art e câmara orientada para o jogador. `public/farm-assets/` contém agricultora e baobá ilustrados, texturas para relva/terra e estados de cultivo. As texturas de chão são tiling e os sprites de personagem usam alpha transparente. Os sprites do gerador original são um conjunto de placeholders reprodutíveis; não substituem a arte ilustrada atual.
 
 ## Estado
 

@@ -21,6 +21,7 @@ scene.background = new THREE.Color('#91b68b');
 scene.fog = new THREE.Fog('#91b68b', 20, 48);
 const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
 camera.position.set(9, 12, 13);
+camera.lookAt(0, 0, 0);
 const ambient = new THREE.HemisphereLight('#fff2d1', '#3c563a', 2.25); scene.add(ambient);
 const sun = new THREE.DirectionalLight('#ffe0a3', 2.7); sun.position.set(-8, 14, 9); scene.add(sun);
 
@@ -147,7 +148,7 @@ document.querySelector('#name-button').addEventListener('click',()=>{document.qu
 enterFarm(document.querySelector('#name-input').value);
 
 const clock=new THREE.Clock();function resize(){const w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(root);resize();
-function animate(){const dt=Math.min(clock.getDelta(),.05);const forward=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);const side=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);const input=new THREE.Vector2(side,forward);if(input.lengthSq()>1)input.normalize();player.x=THREE.MathUtils.clamp(player.x+input.x*player.speed*dt,-7,7);player.z=THREE.MathUtils.clamp(player.z-input.y*player.speed*dt,-6,6);avatar.position.set(player.x,.62,player.z);avatar.quaternion.copy(camera.quaternion);shadow.position.set(player.x,.012,player.z);localName.position.set(player.x,1.38,player.z);localName.quaternion.copy(camera.quaternion);
+function animate(){const dt=Math.min(clock.getDelta(),.05);camera.position.lerp(new THREE.Vector3(player.x+9,12,player.z+13),1-Math.exp(-5*dt));camera.lookAt(player.x,0,player.z);const forward=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);const side=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);const input=new THREE.Vector2(side,forward);if(input.lengthSq()>1)input.normalize();player.x=THREE.MathUtils.clamp(player.x+input.x*player.speed*dt,-7,7);player.z=THREE.MathUtils.clamp(player.z-input.y*player.speed*dt,-6,6);avatar.position.set(player.x,.62,player.z);avatar.quaternion.copy(camera.quaternion);shadow.position.set(player.x,.012,player.z);localName.position.set(player.x,1.38,player.z);localName.quaternion.copy(camera.quaternion);
   if(Date.now()-moveBroadcastAt>120){send({type:'move',x:player.x,z:player.z,facing:player.facing});moveBroadcastAt=Date.now();}
   for(const entry of remoteMeshes.values()){entry.sprite.quaternion.copy(camera.quaternion);entry.label.quaternion.copy(camera.quaternion);}
   if(rendererMode==='WEBGPU')document.querySelector('#gpu-label').textContent='WEBGPU';
