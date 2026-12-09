@@ -24,7 +24,7 @@ O Vite encaminha `/multiplayer` para o servidor da sala; o cliente usa URL relat
 
 ## WebGPU e assets
 
-Three.js tenta inicializar `WebGPURenderer`; se o browser não suportar WebGPU, usa `WebGLRenderer` e indica isso na interface. O cliente cria um espaço 3D com billboards 2D pixel-art e câmara orientada para o jogador. `public/farm-assets/` contém agricultora e baobá ilustrados, texturas para relva/terra e estados de cultivo. As texturas de chão são tiling e os sprites de personagem usam alpha transparente. Os sprites do gerador original são um conjunto de placeholders reprodutíveis; não substituem a arte ilustrada atual.
+Three.js tenta inicializar `WebGPURenderer`; se o browser não suportar WebGPU, usa `WebGLRenderer` e indica isso na interface. O cliente cria um espaço 3D com billboards 2D pixel-art e câmara orientada para o jogador. `public/farm-assets/` contém agricultora e baobá ilustrados, texturas para relva/terra e estados de cultivo. A relva cobre o chão da quinta e a textura de terra lavrada é aplicada aos talhões preparados. Os billboards de baobá e cultivo usam um shader de vértice TSL: a base fica ancorada e o topo balança com rajadas de fases diferentes; funciona no caminho WebGPU e no fallback WebGL. Sprites têm alpha transparente.
 
 ## Estado
 

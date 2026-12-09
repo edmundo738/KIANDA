@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { WebGLRenderer } from 'three';
+import { makeWindSpriteMaterial } from './wind.js';
 import './style.css';
 
 const root = document.querySelector('#render-root');
@@ -69,9 +70,8 @@ function fence(x,z,length,alongX=true){
 }
 fence(-8,-7,16,true);fence(-8,7,16,true);fence(-8,-7,14,false);fence(8,-7,14,false);
 // Billboards are fixed upright and turn to the camera; authored assets use transparent alpha.
-const spriteMat = (image) => new THREE.MeshBasicMaterial({map:image, transparent:true, alphaTest:.04, side:THREE.DoubleSide, depthWrite:false});
-function billboard(image,w,h){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),spriteMat(image));mesh.castShadow=false;return mesh;}
-function addTree(x,z,scale=1){if(!baobabTex)return;const tree=billboard(baobabTex,1.6*scale,2.15*scale);tree.position.set(x,1.08*scale,z);tree.userData.isTree=true;scene.add(tree);}
+function billboard(image,w,h,wind=0,phase=0){const material=makeWindSpriteMaterial(image,wind,phase);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);mesh.castShadow=false;return mesh;}
+function addTree(x,z,scale=1){if(!baobabTex)return;const tree=billboard(baobabTex,1.6*scale,2.15*scale,.13, x*1.7+z);tree.position.set(x,1.08*scale,z);tree.userData.isTree=true;scene.add(tree);}
 [[-7,-5,1],[-5,-6,.85],[7,-5,1.15],[6,6,1.05],[-7,5,.9],[-3,-8,.82],[3,-8,1.1]].forEach(([x,z,s])=>addTree(x,z,s));
 // Shared farm rows: five by three plots, each clickable from nearby.
 const plotCells=[];
@@ -91,7 +91,7 @@ function setPlot(plot){plotStates.set(plot.key,plot.state);const [x,z]=plot.key.
   tile.material=plot.state==='watered'?wetMat:(plot.state==='grass'?grassMat:tilledMat);
   const old=cropMeshes.get(plot.key);if(old){scene.remove(old);old.geometry.dispose();old.material.dispose();cropMeshes.delete(plot.key);}
   const cropImage=(plot.state==='seeded'||plot.state==='watered')?cropSeedling:(plot.state==='growing'?cropGrowing:(plot.state==='ripe'?cropRipe:null));
-  if(cropImage){const crop=billboard(cropImage,.66,plot.state==='ripe'?.74:.58);crop.position.set(x,.35,z);scene.add(crop);cropMeshes.set(plot.key,crop);}
+  if(cropImage){const crop=billboard(cropImage,.66,plot.state==='ripe'?.74:.58,.045,x*.7+z);crop.position.set(x,.35,z);scene.add(crop);cropMeshes.set(plot.key,crop);}
 }
 function plotAction(x,z){const key=cellKey(x,z);if(!plotCells.some(p=>p.x===x&&p.z===z)){toast('Esse talhão fica fora da área de cultivo.');return;}
   const state=plotStates.get(key)||'grass';let next=state;
