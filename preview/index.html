@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18251c" />
+  <title>Terra Viva · Coop Farming</title>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="brand"><div class="sun-mark">✳</div><div><strong>TERRA <em>VIVA</em></strong><small>COOPERATIVE FARMING · WEBGPU</small></div></div>
+      <div class="world-label"><span class="online-dot"></span><span id="connection-label">A LIGAR À QUINTA…</span><b id="player-count">1 JOGADOR</b></div>
+      <button class="avatar-button" id="name-button">CAMPO · <b id="player-name">AGRICULTOR</b></button>
+    </header>
+    <main id="game-view">
+      <div id="render-root"></div>
+      <div class="weather"><span>☀</span><div><b>DIA 1 · ESTAÇÃO SECA</b><small>14:20 · 26°C</small></div></div>
+      <div class="quest-card"><div class="quest-icon">✦</div><div><small>PRIMEIRA COLHEITA</small><b>Prepara a terra e semeia milho-miúdo</b><span id="quest-progress">0 / 3 talhões semeados</span></div></div>
+      <div class="interaction" id="interaction">APROXIMA-TE DE UM TALHÃO E CLICA PARA TRABALHAR</div>
+      <div class="toast" id="toast"></div>
+      <div class="player-tag" id="player-tag">TU</div>
+      <div class="gpu-badge">RENDERER · <b id="gpu-label">A INICIAR</b></div>
+      <section class="chat-panel" id="chat-panel"><div id="chat-log"></div><form id="chat-form"><input id="chat-input" maxlength="100" placeholder="Fala com a quinta…" autocomplete="off"/><button>ENVIAR</button></form></section>
+    </main>
+    <footer class="hud">
+      <div class="resources">
+        <div class="resource"><span class="resource-icon coin">◉</span><div><small>MOEDAS</small><b id="coins">120</b></div></div>
+        <div class="resource"><span class="resource-icon seed">❋</span><div><small>SEMENTES</small><b id="seed-count">12</b></div></div>
+        <div class="resource"><span class="resource-icon energy">⚡</span><div class="energy-track"><div id="energy-bar"></div></div><b id="energy-count">100</b></div>
+      </div>
+      <div class="toolbar" aria-label="Ferramentas"><button class="tool active" data-tool="hoe"><span>⚒</span><small>ENXADA</small><kbd>1</kbd></button><button class="tool" data-tool="seed"><span>❋</span><small>SEMENTES</small><kbd>2</kbd></button><button class="tool" data-tool="water"><span>◒</span><small>REGADOR</small><kbd>3</kbd></button><button class="tool" data-tool="harvest"><span>✦</span><small>COLHER</small><kbd>4</kbd></button></div>
+      <div class="tips"><span><kbd>W A S D</kbd> MOVER</span><span><kbd>RATO</kbd> TRABALHAR</span><span><kbd>ESPAÇO</kbd> INTERAGIR</span></div>
+    </footer>
+  </div>
+  <div class="join-overlay" id="join-overlay"><div class="join-card"><div class="sun-mark large">✳</div><p class="eyebrow">UM VALE PARTILHADO</p><h1>Terra <em>Viva</em></h1><p class="join-copy">Uma pequena quinta, muitas mãos. Entra para preparar a terra e cultivar em conjunto.</p><label>O TEU NOME<input id="name-input" maxlength="18" value="Kiala" /></label><button id="join-button">ENTRAR NA QUINTA <span>→</span></button><small id="join-note">Prévia multijogador online · sala cooperativa aberta</small></div></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

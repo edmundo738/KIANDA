@@ -1,0 +1,66 @@
+Construa KIANDA como um mundo semiaberto, denso e interligado. Não quero um mundo aberto ilimitado nem uma sequência de corredores lineares. Quero regiões com identidade própria, algumas bastante abertas, que se ligam de maneira natural e que recompensam a exploração.
+
+ESTRUTURA DO MUNDO
+- A visão de longo prazo prevê aproximadamente 25–30 regiões distintas. Cada uma deve ter silhueta, composição, ambiente, pontos de interesse, perigos e ritmo próprios.
+- As regiões devem ser cenas independentes e conectadas por passagens, caminhos, portas, rios, trilhos, desfiladeiros, florestas, aldeias ou outros elementos coerentes com o lugar.
+- As transições devem ser discretas e bem encenadas, sem ecrãs de carregamento desnecessários sempre que a arquitetura e o desempenho permitirem.
+- Use limites inteligentes: relevo, água, vegetação, construções, rotas perigosas, condições ambientais, inimigos e progressão. O jogador deve sentir que descobriu um caminho, não que bateu numa parede invisível.
+- O mapa pode ser compacto, mas deve sugerir um mundo maior através de linhas de visão, marcos distantes, caminhos secundários, áreas inacessíveis visíveis e continuidade ambiental.
+- Não crie 25–30 regiões de imediato. Primeiro valide uma região densa e uma ligação funcional a outra região.
+
+TERRENO E CENÁRIOS
+- O terreno principal é geometria 3D real, com elevação, declives, vales, plataformas, margens de água e caminhos que façam sentido.
+- O cenário pode combinar modelos 3D, geometria simples, impostores, sprites, camadas 2D e efeitos de paralaxe.
+- Os edifícios e objetos não precisam todos de ter geometria complexa. Use 3D real onde a forma, colisão, interação ou câmara o exigir; use soluções mais simples onde a leitura visual for suficiente.
+- Não crie terrenos, estradas, escadas ou transições sem continuidade física. A geometria deve encaixar, permitir passagem quando visualmente aberta e bloquear quando visualmente fechada.
+- A água, rios, cascatas, vegetação e relevo devem integrar-se com o terreno e não parecer elementos colocados por cima sem contacto.
+
+EXPLORAÇÃO METROIDVANIA
+- A exploração deve combinar descoberta inicial, atalhos, zonas secretas, caminhos alternativos e regressos com novas capacidades.
+- Habilidades adquiridas podem abrir passagens, permitir atravessar obstáculos ou alterar a forma como uma região é explorada.
+- As regiões devem comunicar pistas através da composição, da luz, dos sons, dos objetos e dos marcos visuais.
+- Recompensas devem justificar o desvio: conhecimento do mundo, itens, melhorias, recursos, personagens, histórias ou acessos.
+- Evite esconder tudo atrás de paredes invisíveis ou de interações sem pistas.
+
+DENSIDADE E VARIEDADE
+Inclua, de forma gradual e coerente, aldeias, acampamentos, florestas, zonas húmidas, rios, montanhas, cavernas, ruínas, locais rituais, áreas de caça, dungeons e espaços de combate. A variedade deve refletir o universo de KIANDA; não use biomas africanos genéricos como substituto de pesquisa e direção artística.
+
+DESIGN DE NÍVEL
+Cada região deve definir:
+- Entradas e saídas, pontos de ligação e pontos de regresso.
+- Caminho principal, percursos secundários, segredos e atalhos.
+- Marcos visuais e orientação espacial.
+- Obstáculos, encontros, recompensas e ritmo.
+- Modo de câmara e movimento utilizado.
+- Regras de colisão e transição.
+- Relação com as regiões vizinhas.
+
+VERIFICAÇÃO
+- Percorra a região sem usar teletransporte de debug e confirme que todas as saídas visíveis funcionam como esperado.
+- Teste colisões, declives, limites, água, portas e passagens.
+- Confirme que não há zonas em que a personagem fique presa ou caia fora do mundo.
+- Verifique que os caminhos alternativos são legíveis e que os atalhos realmente ligam os pontos previstos.
+- Inspecione capturas de cada entrada, saída e ponto de interesse.
+
+PRONTO QUANDO
+A primeira fatia contém uma região explorável com terreno 3D coerente, pelo menos uma ligação real a outra área e uma estrutura que demonstre descoberta, navegação e regresso sem depender de um mapa artificialmente enorme.
+
+
+PRIMEIRA REGIÃO URBANA — PRAÇA CENTRAL
+A primeira região urbana de KIANDA deve apresentar uma cidade ficcional de fantasia histórica, com estética PSX modernizada: volumes low-poly, composição forte, silhuetas claras, iluminação contemporânea, névoa atmosférica, sombras e materiais estilizados.
+
+A cidade deve incluir uma praça central viva, mercado de rua, igreja antiga, fortaleza elevada, casas coloniais, núcleos de arquitetura tradicional africana e ruas que indiquem continuidade para outros bairros e regiões. A composição deve fazer sentido como uma povoação habitada, com zonas de circulação, edifícios institucionais, comércio, habitação e marcos visuais.
+
+Elementos essenciais:
+- Praça central pavimentada, com espaço público, poço ou fonte, bancos e iluminação.
+- Mercado com bancas, lonas, comerciantes, cestos, cerâmica, tecidos, alimentos e produtos.
+- Igreja de arquitetura antiga, com fachada caiada, base de pedra, torre sineira, porta de madeira e cobertura tradicional.
+- Fortaleza ou estrutura militar elevada, com muralhas, portão, baluartes e relação visual com a cidade.
+- Arquitetura colonial antiga em casas baixas, armazéns, varandas, portadas, reboco gasto, madeira e telha.
+- Elementos tradicionais africanos em materiais, técnicas construtivas, adobe, madeira, palha, objetos, cerâmica, cestos e padrões têxteis pesquisados.
+- Habitantes, vendedores, trabalhadores, guardas e visitantes que deem vida à praça.
+- Ruas de terra batida e caminhos de saída que liguem a cidade ao mundo semiaberto.
+
+A cidade deve misturar as referências arquitetónicas com a identidade cultural do universo de KIANDA, sem parecer uma reprodução genérica de uma cidade europeia nem uma colagem de símbolos africanos sem contexto. A inspiração histórica deve ser pesquisada e a cidade final será um composto ficcional, não uma reconstrução documental de Luanda.
+
+O cenário deve ser pensado como uma região jogável, com espaço suficiente para movimentação, exploração, combate e interação com NPCs. Os edifícios devem ter escala coerente, fachadas legíveis, colisões consistentes e ruas navegáveis. A praça deve parecer habitada mesmo quando o jogador está parado, através de pessoas, atividades, som ambiente e detalhes de uso quotidiano.

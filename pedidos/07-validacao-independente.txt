@@ -1,0 +1,58 @@
+Implemente um processo de validação independente. O agente que constrói o jogo não pode ser o único a decidir se o trabalho está bom.
+
+DOIS AGENTES, FUNÇÕES SEPARADAS
+AGENTE A — IMPLEMENTAÇÃO
+- Inspeciona o projeto, corrige bugs, implementa funcionalidades e prepara evidências.
+- Não pode aprovar sozinho o próprio trabalho.
+- Deve entregar a versão testável, o commit ou conjunto exato de ficheiros, capturas, vídeos e resultados dos testes.
+
+AGENTE B — VALIDADOR INDEPENDENTE
+- É uma instância separada, criada novamente em cada ronda importante.
+- Não recebe a conversa, as justificações, o raciocínio, as promessas ou o relatório subjetivo do Agente A.
+- Recebe apenas a versão real do projeto, o código relevante, os testes e as evidências atuais: capturas, vídeos e referências aprovadas.
+- Deve analisar cada captura e vídeo, inspecionar a lógica e o código relevante, executar testes disponíveis e comparar o resultado com referências adequadas.
+- Deve avaliar o que existe, não aquilo que o Agente A afirma ter construído.
+- Não deve ser pressionado a aprovar. Se identificar um defeito, deve descrevê-lo e manter a reprovação até existir uma correção verificável.
+
+ESCALA DE CINCO NÍVEIS
+1. PÉSSIMO — não cumpre a função; falhas críticas, comportamento quebrado ou apresentação claramente inadequada.
+2. MUITO FRACO — existem vários problemas graves; não é utilizável sem retrabalho significativo.
+3. FRACO — há uma base aproveitável, mas persistem falhas importantes de lógica, apresentação ou integração.
+4. APROVEITÁVEL COM RESSALVAS — cumpre a função principal; restam problemas moderados ou pequenos que devem ser listados.
+5. PASSA — cumpre os critérios definidos, sem defeitos bloqueadores; só restam observações menores ou melhorias opcionais.
+
+SEVERIDADE DOS DEFEITOS
+- MUITO ALTA / CRÍTICA: bloqueia a jogabilidade, quebra um sistema central, causa falha, perda de progresso, colisão grave ou defeito visual impossível de ignorar.
+- MÉDIA: prejudica a experiência, a leitura, o controlo, a consistência ou uma funcionalidade importante.
+- REDUZIDA: imperfeição localizada que não bloqueia o uso.
+
+REGRAS DE EVIDÊNCIA
+- Cada afirmação deve apontar para um ficheiro, função, teste, captura ou instante do vídeo.
+- NÃO TESTADO não significa PASSA.
+- Um teste que não foi executado deve ser identificado como NÃO TESTADO.
+- A ausência de um bug numa captura não prova que ele não existe.
+- A avaliação visual deve considerar movimento e vários ângulos, não apenas uma imagem bonita.
+- A avaliação de código deve considerar fluxo real, estados, dependências e casos extremos.
+- O validador deve procurar regressões e não apenas os defeitos mencionados pelo implementador.
+
+CICLO
+1. O Agente A implementa uma tarefa pequena.
+2. O Agente A prepara uma build identificada e evidências novas.
+3. O Agente B recebe apenas os materiais necessários para validar.
+4. O Agente B classifica o resultado de 1 a 5 e lista defeitos por severidade.
+5. Se o resultado for inferior a 5, o Agente A corrige os defeitos concretos.
+6. O Agente B recebe uma nova build e novas capturas; não deve validar uma versão antiga.
+7. O ciclo termina quando os critérios forem cumpridos ou quando uma limitação for explicitamente aceite pelo proprietário.
+
+FORMATO DO RELATÓRIO
+- Nível atribuído: 1–5.
+- Resultado: PASSA / NÃO PASSA / PARCIAL.
+- Defeitos críticos, médios e reduzidos.
+- Evidência de cada defeito.
+- Testes executados e resultados.
+- Testes não executados.
+- Regressões encontradas.
+- Critérios que faltam para atingir o nível 5.
+
+PRONTO QUANDO
+A validação é reproduzível e independente, e nenhuma funcionalidade é declarada aprovada apenas porque o agente que a implementou considera que está concluída.

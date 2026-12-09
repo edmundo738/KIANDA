@@ -1,0 +1,51 @@
+Crie uma identidade visual própria para KIANDA. A direção deve combinar um mundo tridimensional com personagens e elementos 2D, recorrendo a técnicas 2.5D, composição, iluminação e shaders. O resultado deve parecer intencional e unificado, não uma mistura acidental de assets diferentes.
+
+REFERÊNCIA VISUAL
+- Use referências de jogos PSX/PS2 como inspiração de linguagem, simplicidade de formas e composição, mas sem transformar o jogo numa imitação retro exagerada.
+- Procure um acabamento contemporâneo e cinematográfico, com boa iluminação, profundidade, materiais, silhuetas e composição.
+- A ambição é ter qualidade de apresentação elevada, mas a identidade deve pertencer a KIANDA.
+- Não reproduza personagens, mapas, logótipos, interfaces ou assets protegidos de outros jogos.
+
+MISTURA 2D/3D
+- O terreno e a estrutura espacial do mundo são 3D.
+- A personagem principal é representada em 2D através de sprites direcionais/billboards, mantendo contacto convincente com o terreno.
+- Os cenários podem combinar geometria 3D, objetos simples, impostores, sprites em camadas e paralaxe.
+- Algumas áreas podem assumir leitura 2D, 2.5D ou 3D, de acordo com o gameplay e com a composição.
+- A câmara, a escala dos sprites, a iluminação e a profundidade devem manter coerência entre os elementos.
+
+SPRITES DIRECIONAIS
+- Teste um pipeline em que um modelo simples no Blender serve para produzir poses e vistas consistentes, posteriormente renderizadas como sprites 2D.
+- Renderize oito direções com escala, iluminação, pivô, enquadramento e contacto com o chão consistentes.
+- Gere ciclos de idle, caminhada, corrida, ataque, defesa, esquiva, dano e outras ações necessárias.
+- O modelo 3D é uma ferramenta possível para produzir sprites; não significa que a personagem final tenha de ser um modelo 3D em tempo real.
+- Corrija silhueta, anatomia, proporções, articulações e leitura em tamanho real de jogo antes de multiplicar animações.
+
+ARTE E AUTORIA
+O criador não domina ainda desenho, modelação ou pintura. A produção deve permitir que ele aprenda e dirija a identidade visual sem depender de arte final gerada automaticamente.
+- Use formas primitivas, blockouts, volumes simples, paletas limitadas e silhuetas fortes para construir uma linguagem visual.
+- Use Blender para bloquear terreno, arquitetura, props e modelos de referência.
+- Use IA como apoio para referências, exploração de ideias, documentação, tarefas repetitivas e geração de alternativas que serão revistas.
+- Não aceite automaticamente imagens geradas por IA como arte final. Rejeite anatomia incoerente, mãos deformadas, padrões inconsistentes, texturas sem lógica, detalhes aleatórios e estilos incompatíveis.
+- A seleção, edição, composição e aprovação artística final pertencem ao autor.
+- Organize ficheiros-fonte editáveis e separe referências, protótipos, arte aprovada e recursos finais.
+
+SHADERS E APRESENTAÇÃO
+Experimente com critério:
+- Iluminação 3D aplicada a sprites.
+- Sombras de contacto e integração com o chão.
+- Paralaxe e profundidade em fundos e elementos 2D.
+- Materiais estilizados, gradientes, contornos e técnicas de quantização de cor quando adequados.
+- Névoa, atmosfera, partículas, água, vegetação e iluminação volumétrica de forma moderada.
+- Consistência de cor, contraste, escala e leitura em movimento.
+
+Não adicione shaders só porque parecem impressionantes numa captura estática. Devem melhorar o jogo em movimento e funcionar no hardware-alvo.
+
+VERIFICAÇÃO
+- Produza renders frontais, laterais, traseiros e em perspetiva para cada personagem ou asset importante.
+- Capture a personagem em movimento nas oito direções.
+- Inspecione a integração da sombra, do pivô, da escala e da iluminação em terrenos com alturas diferentes.
+- Compare o resultado com referências visuais escolhidas e registe defeitos concretos.
+- Teste o desempenho dos efeitos em movimento, não apenas em imagens paradas.
+
+PRONTO QUANDO
+A personagem 2D integra-se visualmente no terreno 3D, as direções e animações são coerentes, os cenários têm uma linguagem visual reconhecível e a apresentação funciona tanto em capturas como em gameplay.

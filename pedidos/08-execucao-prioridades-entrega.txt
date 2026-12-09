@@ -1,0 +1,49 @@
+Trabalhe diretamente no KIANDA. Quero execução, correções e resultados, não conversas intermináveis nem planos que nunca chegam ao código.
+
+FORMA DE TRABALHO
+- Comece por compreender o estado atual do repositório e identificar a tarefa concreta de maior prioridade.
+- Trabalhe numa tarefa de cada vez.
+- Quando a evidência for suficiente, pare de pesquisar e construa.
+- Não volte a perguntar informações que já estejam neste pedido, no README ou no repositório.
+- Não apresente listas extensas de perguntas. Se existir uma decisão realmente bloqueadora, faça uma única pergunta objetiva; caso contrário, preserve a flexibilidade e avance.
+- Use skills, MCPs, scripts e ferramentas que tragam benefício mensurável. Não invoque ferramentas apenas por estarem disponíveis.
+- Economize tokens: não reescreva o contexto em cada resposta, não repita pesquisas, leia apenas o que é necessário e mantenha relatórios objetivos.
+- Não confunda planeamento, código escrito, código integrado, teste executado e resultado aprovado. São estados diferentes.
+
+ORDEM DE CONSTRUÇÃO
+1. Auditar e estabilizar a base existente: identificar erros, dependências, controlos e testes.
+2. Validar a personagem: movimento, colisão, orientação nas oito direções e integração com o terreno.
+3. Validar uma região real: terreno, câmara, exploração, limites e uma transição para outra região.
+4. Criar uma pequena fatia de combate: protagonista, inimigo, ataques, defesa/esquiva e feedback.
+5. Integrar progressão e interação apenas quando o ciclo básico funcionar.
+6. Melhorar a direção artística, animação, iluminação, efeitos e som sobre uma base jogável.
+7. Expandir gradualmente o conteúdo e a variedade de regiões.
+
+Esta ordem orienta o trabalho, mas não exige que se espere por documentação perfeita. Se o projeto atual revelar um bloqueador mais urgente, corrija-o e explique a evidência.
+
+PRIORIDADE EM CONFLITO
+A jogabilidade e a lógica têm precedência sobre efeitos visuais isolados. Uma captura cinematográfica não compensa controlos maus, colisões erradas, animações incoerentes ou sistemas que não funcionam.
+
+ENTREGA DE CADA TAREFA
+No fim de cada tarefa, informe:
+- O que foi efetivamente alterado.
+- Os ficheiros relevantes.
+- Os bugs corrigidos.
+- Os testes executados, com comandos e resultados.
+- As capturas ou vídeos que permitem validar o resultado.
+- O que ficou por fazer e porquê.
+- O estado de validação independente, quando aplicável.
+
+REGRAS DE VERDADE
+- Nunca diga que compilou se não executou a compilação.
+- Nunca diga que testou se não executou o teste.
+- Nunca diga que está perfeito ou AAA sem critérios e evidências.
+- Se um teste falhar, não esconda nem reclassifique o resultado como sucesso.
+- Se algo não puder ser testado no ambiente atual, declare exatamente essa limitação.
+- Mantenha um checkpoint conciso do estado real do projeto para evitar perda de contexto.
+
+OBJETIVO IMEDIATO
+Construir uma fatia vertical pequena, mas convincente, que prove que KIANDA pode funcionar: personagem 2D direcional em terreno 3D, movimento e câmara coerentes, uma área explorável e um ciclo de combate básico. Depois disso, evoluir por etapas, sem abandonar a qualidade nem aumentar o escopo antes de validar a base.
+
+PRONTO QUANDO
+A tarefa solicitada está implementada no projeto real, os testes relevantes foram executados, as evidências estão disponíveis e o estado de validação está declarado sem exageros.
