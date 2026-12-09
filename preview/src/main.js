@@ -139,8 +139,12 @@ window.addEventListener('keydown',event=>{const key=event.key.toLowerCase();if([
 function selectTool(tool){player.tool=tool;document.querySelectorAll('.tool').forEach(btn=>btn.classList.toggle('active',btn.dataset.tool===tool));}
 document.querySelectorAll('.tool').forEach(btn=>btn.addEventListener('click',()=>selectTool(btn.dataset.tool)));
 document.querySelector('#chat-form').addEventListener('submit',e=>{e.preventDefault();const input=document.querySelector('#chat-input');const text=input.value.trim();if(text){send({type:'chat',text});addChat(`Tu: ${text}`);input.value='';}chatOpen=false;document.querySelector('#chat-panel').classList.remove('chat-open');renderer.domElement.focus();});
-document.querySelector('#join-button').addEventListener('click',()=>{const name=document.querySelector('#name-input').value.trim()||'Kiala';localStorage.setItem('terra-viva-name',name);connect(name);document.querySelector('#join-overlay').classList.add('hidden');});
 document.querySelector('#name-input').value=localStorage.getItem('terra-viva-name')||'Kiala';
+function enterFarm(name){const clean=name.trim().slice(0,18)||'Kiala';localStorage.setItem('terra-viva-name',clean);connect(clean);document.querySelector('#join-overlay').classList.add('hidden');}
+document.querySelector('#join-button').addEventListener('click',()=>enterFarm(document.querySelector('#name-input').value));
+document.querySelector('#name-button').addEventListener('click',()=>{document.querySelector('#join-overlay').classList.remove('hidden');document.querySelector('#name-input').focus();});
+// Show a playable farm immediately instead of leaving the scene hidden behind a title screen.
+enterFarm(document.querySelector('#name-input').value);
 
 const clock=new THREE.Clock();function resize(){const w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(root);resize();
 function animate(){const dt=Math.min(clock.getDelta(),.05);const forward=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);const side=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);const input=new THREE.Vector2(side,forward);if(input.lengthSq()>1)input.normalize();player.x=THREE.MathUtils.clamp(player.x+input.x*player.speed*dt,-7,7);player.z=THREE.MathUtils.clamp(player.z-input.y*player.speed*dt,-6,6);avatar.position.set(player.x,.62,player.z);avatar.quaternion.copy(camera.quaternion);shadow.position.set(player.x,.012,player.z);localName.position.set(player.x,1.38,player.z);localName.quaternion.copy(camera.quaternion);
